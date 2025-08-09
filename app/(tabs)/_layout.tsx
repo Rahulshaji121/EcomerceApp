@@ -7,6 +7,8 @@ import { IconSymbol } from '@/components/ui/IconSymbol';
 import TabBarBackground from '@/components/ui/TabBarBackground';
 import { Colors } from '@/constants/Colors';
 import { useColorScheme } from '@/hooks/useColorScheme';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import Feather from '@expo/vector-icons/Feather';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -30,43 +32,43 @@ export default function TabLayout() {
         name="index"
         options={{
           title: 'Home',
-          tabBarIcon: ({ color }) => 
-          <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) =>
+            <AntDesign name="home" size={24} color="black" />
         }}
       />
-        <Tabs.Screen
+      <Tabs.Screen
         name="orders"
         options={{
           title: 'Order',
-          tabBarIcon: ({ color }) => 
-          <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) =>
+            <Feather name="shopping-bag" size={24} color="black" />
         }}
       />
-        <Tabs.Screen
+      <Tabs.Screen
         name="cart"
         options={{
           title: 'Cart',
-          tabBarIcon: ({ color }) => 
-          <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) =>
+            <AntDesign name="shoppingcart" size={24} color="black" />
         }}
       />
-        <Tabs.Screen
+      <Tabs.Screen
         name="wishlist"
         options={{
           title: 'Wishlist',
-          tabBarIcon: ({ color }) => 
-          <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) =>
+            <AntDesign name="book" size={24} color="black" />
         }}
       />
-        <Tabs.Screen
+      <Tabs.Screen
         name="account"
         options={{
           title: 'Account',
-          tabBarIcon: ({ color }) => 
-          <IconSymbol size={28} name="house.fill" color={color} />,
+          tabBarIcon: ({ color }) =>
+            <AntDesign name="user" size={24} color="black" />
         }}
       />
-     
+
     </Tabs>
   );
 }
