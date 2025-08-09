@@ -1,13 +1,12 @@
 import { SafeAreaView, StyleSheet, Text, View } from 'react-native'
 import React from 'react'
+import HomeHeader from '@/components/ui/HomeHeader'
 
 const orders = () => {
   return (
-    <SafeAreaView>
     <View>
-      <Text>orders</Text>
+<HomeHeader/>
     </View>
-    </SafeAreaView>
   )
 }
 
