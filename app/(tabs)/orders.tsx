@@ -1,8 +1,9 @@
-import { Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
-import React, { useState } from 'react'
+import { Image, ImageSourcePropType, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import React, { useRef, useState } from 'react'
 import HomeHeader from '@/components/ui/HomeHeader'
 import { Picker } from '@react-native-picker/picker';
 import Entypo from '@expo/vector-icons/Entypo';
+import RelatedProducts from '@/components/ui/RelatedProducts';
 const orders = () => {
   const [qty, setQty] = useState(1);
 
@@ -11,7 +12,34 @@ const orders = () => {
     if (qty > 1) setQty(qty - 1);
   };
   const [unit, setUnit] = useState("Per Carton")
+
+  const relatedProducts = [
+    {
+      id: 1,
+      name: 'Sample Product 1',
+      price: 'AED 115',
+      image: require('../../assets/images/download.jpg'),
+    },
+    {
+      id: 2,
+      name: 'Sample Product 2',
+      price: 'AED 120',
+      image: require('../../assets/images/p2.jpg'),
+    },
+    {
+      id: 3,
+      name: 'Sample Product 3',
+      price: 'AED 130',
+      image: require('../../assets/images/p3.jpg'),
+    },
+  ];
+
+  const [mainImage, setMainImage] = useState(relatedProducts[0].image);
+
+
+
   return (
+    <SafeAreaView>
     <ScrollView
       contentContainerStyle={{ paddingBottom: 20 }}
       showsVerticalScrollIndicator={false}
@@ -55,7 +83,7 @@ const orders = () => {
           </Picker>
 
         </View>
-         {/* chat with us */}
+        {/* chat with us */}
         <TouchableOpacity style={styles.contact}>
           <Image
             source={require('../../assets/images/whatsapp.png')}
@@ -66,7 +94,7 @@ const orders = () => {
           </Text>
           <Entypo name="chevron-right" size={24} color="black" />
         </TouchableOpacity>
-         {/* product Details */}
+        {/* product Details */}
         <TouchableOpacity style={styles.contact} >
           <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
           <View style={{ flex: 1 }}>
@@ -75,8 +103,8 @@ const orders = () => {
           </View>
           <Entypo name="chevron-right" size={24} color="black" />
         </TouchableOpacity>
-         {/* Know your product  */}
-          <TouchableOpacity style={styles.contact} >
+        {/* Know your product  */}
+        <TouchableOpacity style={styles.contact} >
           <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
           <View style={{ flex: 1 }}>
             <Text style={{ fontSize: 16, fontWeight: '500' }}>Know your Product</Text>
@@ -84,8 +112,25 @@ const orders = () => {
           </View>
           <Entypo name="chevron-right" size={24} color="black" />
         </TouchableOpacity>
-      </View>
-    </ScrollView>
+
+        {/* Main image display */}
+
+        <View style={styles.relatedBox}>
+          <RelatedProducts products={relatedProducts} onSelect={function (image: ImageSourcePropType): void {
+            throw new Error('Function not implemented.');
+          }} />
+        </View>
+
+        <View style={styles.adCrt}>
+          <Text style={styles.price2}>AED 115</Text>
+          <TouchableOpacity style={styles.selectedBtn}>
+          <Text style={styles.selectedBtnText}> Add To Cart</Text>
+        </TouchableOpacity>
+        </View>
+        
+    </View>
+    </ScrollView >
+    </SafeAreaView>
   )
 }
 
@@ -187,5 +232,56 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.1,
     shadowRadius: 2,
     elevation: 2
-  }
+  },
+
+
+  relatedBox: {
+    marginTop: 8,
+    marginHorizontal: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E8F8F5', // light green like your screenshot
+    borderRadius: 8,
+    padding: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+
+  },
+  adCrt: {
+    marginTop: 8,
+    marginHorizontal: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E8F8F5', // light green like your screenshot
+    borderRadius: 8,
+    padding: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,
+  },
+    price2: {
+      
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: '#000',
+  },
+  selectedBtn: {
+    backgroundColor: '#3498db',
+   width:450,
+   height:30,
+    borderRadius: 5,
+    justifyContent:"center",
+    alignItems:"center",
+    marginHorizontal:150,
+  },
+  selectedBtnText: {
+    fontSize: 10,
+    color: '#fff',
+    fontWeight: '600',
+  },
 })
