@@ -40,96 +40,96 @@ const orders = () => {
 
   return (
     <SafeAreaView>
-    <ScrollView
-      contentContainerStyle={{ paddingBottom: 20 }}
-      showsVerticalScrollIndicator={false}
-      horizontal={false}
-    >
-      <View >
-        <HomeHeader />
-        <View style={styles.imagebox}>
-          <Image
-          />
-        </View>
-
-        {/* Product Name */}
-        <Text style={styles.title}>Cucina French Frie</Text>
-        <Text style={styles.pack}>1 Pack</Text>
-
-        <View style={styles.priceRow}>
-          {/* Product price */}
-          <View>
-            <Text style={styles.price}>AED 115</Text>
-            <Text style={styles.subText}>Pcs / Carton</Text>
+      <ScrollView
+        contentContainerStyle={{ paddingBottom: 20 }}
+        showsVerticalScrollIndicator={false}
+        horizontal={false}
+      >
+        <View >
+          <HomeHeader />
+          <View style={styles.imagebox}>
+            <Image
+            />
           </View>
-          {/* Quantity Selector */}
-          <View style={styles.qtyContainer}>
-            <TouchableOpacity style={styles.qtyButton} onPress={decreaseQty}>
-              <Text style={styles.qtyBtnText}>-</Text>
+
+          {/* Product Name */}
+          <Text style={styles.title}>Cucina French Frie</Text>
+          <Text style={styles.pack}>1 Pack</Text>
+
+          <View style={styles.priceRow}>
+            {/* Product price */}
+            <View>
+              <Text style={styles.price}>AED 115</Text>
+              <Text style={styles.subText}>Pcs / Carton</Text>
+            </View>
+            {/* Quantity Selector */}
+            <View style={styles.qtyContainer}>
+              <TouchableOpacity style={styles.qtyButton} onPress={decreaseQty}>
+                <Text style={styles.qtyBtnText}>-</Text>
+              </TouchableOpacity>
+              <Text >{qty}</Text>
+              <TouchableOpacity style={styles.qtyButton} onPress={increaseQty}>
+                <Text style={styles.qtyBtnText}>+</Text>
+              </TouchableOpacity>
+            </View>
+
+          </View>
+          {/* perCarton dropDown */}
+          <View style={styles.dropdownBox}>
+
+            <Picker selectedValue={unit} style={styles.dropdown} onValueChange={(itemValue) => setUnit(itemValue)}>
+              <Picker.Item label="Per Carton" value="Per Carton" />
+              <Picker.Item label="Per Piece" value="Per Piece" />
+            </Picker>
+
+          </View>
+          {/* chat with us */}
+          <TouchableOpacity style={styles.contact}>
+            <Image
+              source={require('../../assets/images/whatsapp.png')}
+              style={{ width: 34, height: 34, marginRight: 10 }}
+            />
+            <Text style={{ flex: 1, fontSize: 16, fontWeight: '500' }}>
+              Chat with us
+            </Text>
+            <Entypo name="chevron-right" size={24} color="black" />
+          </TouchableOpacity>
+          {/* product Details */}
+          <TouchableOpacity style={styles.contact} >
+            <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 16, fontWeight: '500' }}>Product Details</Text>
+              <Text style={{ fontSize: 12, color: '#888' }}>View ingredients, size, and storage info</Text>
+            </View>
+            <Entypo name="chevron-right" size={24} color="black" />
+          </TouchableOpacity>
+          {/* Know your product  */}
+          <TouchableOpacity style={styles.contact} >
+            <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontSize: 16, fontWeight: '500' }}>Know your Product</Text>
+              <Text style={{ fontSize: 12, color: '#888' }}>Description</Text>
+            </View>
+            <Entypo name="chevron-right" size={24} color="black" />
+          </TouchableOpacity>
+
+          {/* Main image display */}
+
+          <View style={styles.relatedBox}>
+            <RelatedProducts products={relatedProducts} onSelect={function (image: ImageSourcePropType): void {
+              throw new Error('Function not implemented.');
+            }} />
+          </View>
+
+          <View style={styles.adCrt}>
+            <Text style={styles.price2}>AED 115</Text>
+            <TouchableOpacity style={styles.selectedBtn}>
+              <Text > Add To Cart</Text>
             </TouchableOpacity>
-            <Text >{qty}</Text>
-            <TouchableOpacity style={styles.qtyButton} onPress={increaseQty}>
-              <Text style={styles.qtyBtnText}>+</Text>
-            </TouchableOpacity>
           </View>
 
         </View>
-        {/* perCarton dropDown */}
-        <View style={styles.dropdownBox}>
-
-          <Picker selectedValue={unit} style={styles.dropdown} onValueChange={(itemValue) => setUnit(itemValue)}>
-            <Picker.Item label="Per Carton" value="Per Carton" />
-            <Picker.Item label="Per Piece" value="Per Piece" />
-          </Picker>
-
-        </View>
-        {/* chat with us */}
-        <TouchableOpacity style={styles.contact}>
-          <Image
-            source={require('../../assets/images/whatsapp.png')}
-            style={{ width: 34, height: 34, marginRight: 10 }}
-          />
-          <Text style={{ flex: 1, fontSize: 16, fontWeight: '500' }}>
-            Chat with us
-          </Text>
-          <Entypo name="chevron-right" size={24} color="black" />
-        </TouchableOpacity>
-        {/* product Details */}
-        <TouchableOpacity style={styles.contact} >
-          <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 16, fontWeight: '500' }}>Product Details</Text>
-            <Text style={{ fontSize: 12, color: '#888' }}>View ingredients, size, and storage info</Text>
-          </View>
-          <Entypo name="chevron-right" size={24} color="black" />
-        </TouchableOpacity>
-        {/* Know your product  */}
-        <TouchableOpacity style={styles.contact} >
-          <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
-          <View style={{ flex: 1 }}>
-            <Text style={{ fontSize: 16, fontWeight: '500' }}>Know your Product</Text>
-            <Text style={{ fontSize: 12, color: '#888' }}>Description</Text>
-          </View>
-          <Entypo name="chevron-right" size={24} color="black" />
-        </TouchableOpacity>
-
-        {/* Main image display */}
-
-        <View style={styles.relatedBox}>
-          <RelatedProducts products={relatedProducts} onSelect={function (image: ImageSourcePropType): void {
-            throw new Error('Function not implemented.');
-          }} />
-        </View>
-
-        <View style={styles.adCrt}>
-          <Text style={styles.price2}>AED 115</Text>
-          <TouchableOpacity style={styles.selectedBtn}>
-          <Text style={styles.selectedBtnText}> Add To Cart</Text>
-        </TouchableOpacity>
-        </View>
-        
-    </View>
-    </ScrollView >
+      </ScrollView >
     </SafeAreaView>
   )
 }
@@ -138,17 +138,17 @@ export default orders
 
 const styles = StyleSheet.create({
   imagebox: {
-    width: 378,
+    width: 354,
     height: 300,
     marginHorizontal: 15,
-    backgroundColor: " #FFFFFF",
-    borderWidth: 1,
-    borderRadius: 15,
-    shadowOffset: { width: 5, height: 2 }, // offset
-    shadowOpacity: 1.25,       // opacity
-    shadowRadius: 1.84,        // blur
-
-    elevation: 5,              // Android shadow
+    backgroundColor: '#e8f5f2ff', // light green like your screenshot
+    borderRadius: 8,
+    padding: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2,// Android shadow
 
   },
   title: {
@@ -231,7 +231,7 @@ const styles = StyleSheet.create({
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
-    elevation: 2
+    elevation: 2,
   },
 
 
@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 15,
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#E8F8F5', // light green like your screenshot
+    backgroundColor: '#E8F8F5',
     borderRadius: 8,
     padding: 10,
     shadowColor: '#000',
@@ -264,24 +264,26 @@ const styles = StyleSheet.create({
     shadowRadius: 2,
     elevation: 2,
   },
-    price2: {
-      
+  price2: {
+
     fontSize: 18,
     fontWeight: 'bold',
     color: '#000',
   },
   selectedBtn: {
     backgroundColor: '#3498db',
-   width:450,
-   height:30,
-    borderRadius: 5,
-    justifyContent:"center",
-    alignItems:"center",
-    marginHorizontal:150,
+    flex: 1, 
+    height: 40,
+    borderRadius: 12,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginLeft: 10, // small gap from the price
+
   },
   selectedBtnText: {
-    fontSize: 10,
+    fontSize: 16,
     color: '#fff',
     fontWeight: '600',
+
   },
 })
