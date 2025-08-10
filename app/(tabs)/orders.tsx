@@ -1,7 +1,8 @@
-import { Image, SafeAreaView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { Image, SafeAreaView, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import React, { useState } from 'react'
 import HomeHeader from '@/components/ui/HomeHeader'
 import { Picker } from '@react-native-picker/picker';
+import Entypo from '@expo/vector-icons/Entypo';
 const orders = () => {
   const [qty, setQty] = useState(1);
 
@@ -11,46 +12,80 @@ const orders = () => {
   };
   const [unit, setUnit] = useState("Per Carton")
   return (
-    <View >
-      <HomeHeader />
-      <View style={styles.imagebox}>
-        <Image
-        />
-      </View>
-
-      {/* Product Name */}
-      <Text style={styles.title}>Cucina French Frie</Text>
-      <Text style={styles.pack}>1 Pack</Text>
-
-      <View style={styles.priceRow}>
-        {/* Product price */}
-        <View>
-          <Text style={styles.price}>AED 115</Text>
-          <Text style={styles.subText}>Pcs / Carton</Text>
-        </View>
-        {/* Quantity Selector */}
-        <View style={styles.qtyContainer}>
-          <TouchableOpacity style={styles.qtyButton} onPress={decreaseQty}>
-            <Text style={styles.qtyBtnText}>-</Text>
-          </TouchableOpacity>
-          <Text >{qty}</Text>
-          <TouchableOpacity style={styles.qtyButton} onPress={increaseQty}>
-            <Text style={styles.qtyBtnText}>+</Text>
-          </TouchableOpacity>
+    <ScrollView
+      contentContainerStyle={{ paddingBottom: 20 }}
+      showsVerticalScrollIndicator={false}
+      horizontal={false}
+    >
+      <View >
+        <HomeHeader />
+        <View style={styles.imagebox}>
+          <Image
+          />
         </View>
 
+        {/* Product Name */}
+        <Text style={styles.title}>Cucina French Frie</Text>
+        <Text style={styles.pack}>1 Pack</Text>
+
+        <View style={styles.priceRow}>
+          {/* Product price */}
+          <View>
+            <Text style={styles.price}>AED 115</Text>
+            <Text style={styles.subText}>Pcs / Carton</Text>
+          </View>
+          {/* Quantity Selector */}
+          <View style={styles.qtyContainer}>
+            <TouchableOpacity style={styles.qtyButton} onPress={decreaseQty}>
+              <Text style={styles.qtyBtnText}>-</Text>
+            </TouchableOpacity>
+            <Text >{qty}</Text>
+            <TouchableOpacity style={styles.qtyButton} onPress={increaseQty}>
+              <Text style={styles.qtyBtnText}>+</Text>
+            </TouchableOpacity>
+          </View>
+
+        </View>
+        {/* perCarton dropDown */}
+        <View style={styles.dropdownBox}>
+
+          <Picker selectedValue={unit} style={styles.dropdown} onValueChange={(itemValue) => setUnit(itemValue)}>
+            <Picker.Item label="Per Carton" value="Per Carton" />
+            <Picker.Item label="Per Piece" value="Per Piece" />
+          </Picker>
+
+        </View>
+         {/* chat with us */}
+        <TouchableOpacity style={styles.contact}>
+          <Image
+            source={require('../../assets/images/whatsapp.png')}
+            style={{ width: 34, height: 34, marginRight: 10 }}
+          />
+          <Text style={{ flex: 1, fontSize: 16, fontWeight: '500' }}>
+            Chat with us
+          </Text>
+          <Entypo name="chevron-right" size={24} color="black" />
+        </TouchableOpacity>
+         {/* product Details */}
+        <TouchableOpacity style={styles.contact} >
+          <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 16, fontWeight: '500' }}>Product Details</Text>
+            <Text style={{ fontSize: 12, color: '#888' }}>View ingredients, size, and storage info</Text>
+          </View>
+          <Entypo name="chevron-right" size={24} color="black" />
+        </TouchableOpacity>
+         {/* Know your product  */}
+          <TouchableOpacity style={styles.contact} >
+          <Entypo name="info-with-circle" size={28} color="#3498db" style={{ marginRight: 10 }} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 16, fontWeight: '500' }}>Know your Product</Text>
+            <Text style={{ fontSize: 12, color: '#888' }}>Description</Text>
+          </View>
+          <Entypo name="chevron-right" size={24} color="black" />
+        </TouchableOpacity>
       </View>
-      {/* perCarton dropDown */}
-      <View style={styles.dropdownBox}>
-
-        <Picker selectedValue={unit} style={styles.dropdown} onValueChange={(itemValue) => setUnit(itemValue)}>
-          <Picker.Item label="Per Carton" value="Per Carton" />
-          <Picker.Item label="Per Piece" value="Per Piece" />
-        </Picker>
-
-      </View>
-
-    </View>
+    </ScrollView>
   )
 }
 
@@ -60,7 +95,7 @@ const styles = StyleSheet.create({
   imagebox: {
     width: 378,
     height: 300,
-    marginHorizontal:15,
+    marginHorizontal: 15,
     backgroundColor: " #FFFFFF",
     borderWidth: 1,
     borderRadius: 15,
@@ -74,7 +109,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '600',
-    marginTop:8,
+    marginTop: 8,
     marginHorizontal: 15,
   },
   pack: {
@@ -138,5 +173,19 @@ const styles = StyleSheet.create({
   },
   dropdown: {
     borderColor: "white"
+  },
+  contact: {
+    marginTop: 8,
+    marginHorizontal: 15,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#E8F8F5', // light green like your screenshot
+    borderRadius: 8,
+    padding: 10,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 1 },
+    shadowOpacity: 0.1,
+    shadowRadius: 2,
+    elevation: 2
   }
 })
